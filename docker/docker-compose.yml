@@ -1,0 +1,87 @@
+version: "3.8"
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: qualitypulse
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: qualitypulsedb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgresdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qualitypulse"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  sonarqube:
+    image: sonarqube:community
+    environment:
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+    ports:
+      - "9000:9000"
+    volumes:
+      - sonarqubedata:/opt/sonarqube/data
+      - sonarqubeextensions:/opt/sonarqube/extensions
+      - sonarqubelogs:/opt/sonarqube/logs
+    depends_on:
+      - postgres
+
+  grafana:
+    image: grafana/grafana:latest
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafanadata:/var/lib/grafana
+    depends_on:
+      - postgres
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - ../.env
+    depends_on:
+      - postgres
+      - redis
+      - sonarqube
+    volumes:
+      - ../tmp/qualitypulse_repos:/tmp/qualitypulse_repos
+
+  celeryworker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+    env_file:
+      - ../.env
+    depends_on:
+      - postgres
+      - redis
+      - sonarqube
+    volumes:
+      - ../app:/app
+      - ../tmp/qualitypulse_repos:/tmp/qualitypulse_repos
+
+volumes:
+  postgresdata:
+  sonarqubedata:
+  sonarqubeextensions:
+  sonarqubelogs:
+  grafanadata:

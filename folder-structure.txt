@@ -1,0 +1,73 @@
+Folder PATH listing for volume Windows
+Volume serial number is 90F5-4C94
+C:.
+¦   .env
+¦   .env.example
+¦   folder-structure.txt
+¦   README.md
+¦   requirements.txt
+¦   
++---app
+¦   ¦   config.py
+¦   ¦   database.py
+¦   ¦   main.py
+¦   ¦   models.py
+¦   ¦   schemas.py
+¦   ¦   tasks.py
+¦   ¦   __init__.py
+¦   ¦   
+¦   +---analyzers
+¦   ¦       banditscanner.py
+¦   ¦       coverage.py
+¦   ¦       scorer.py
+¦   ¦       sonarqube.py
+¦   ¦       __init__.py
+¦   ¦       
+¦   +---integrations
+¦   ¦       confluence.py
+¦   ¦       github.py
+¦   ¦       jenkins.py
+¦   ¦       slack.py
+¦   ¦       __init__.py
+¦   ¦       
+¦   +---tests
+¦   ¦       testanalyzers.py
+¦   ¦       testmain.py
+¦   ¦       __init__.py
+¦   ¦       
+¦   +---utils
+¦   ¦       githelper.py
+¦   ¦       __init__.py
+¦   ¦       
+¦   +---__pycache__
+¦           config.cpython-311.pyc
+¦           config.cpython-312.pyc
+¦           database.cpython-311.pyc
+¦           database.cpython-312.pyc
+¦           main.cpython-311.pyc
+¦           models.cpython-311.pyc
+¦           schemas.cpython-311.pyc
+¦           tasks.cpython-311.pyc
+¦           __init__.cpython-311.pyc
+¦           __init__.cpython-312.pyc
+¦           
++---docker
+¦       .env
+¦       cd
+¦       docker-compose
+¦       docker-compose.yml
+¦       Dockerfile
+¦       Dockerfile.worker
+¦       README.md
+¦       
++---scripts
+¦       runanalysis.py
+¦       setupdb.py
+¦       
++---tests
+¦       test_analyzers.py
+¦       test_main.py
+¦       __init__.py
+¦       
++---tmp
+    +---qualitypulse_repos
